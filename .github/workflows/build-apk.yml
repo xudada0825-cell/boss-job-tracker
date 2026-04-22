@@ -19,16 +19,16 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
-        working-directory: ./
+      - name: Make gradlew executable
+        run: git update-index --chmod=+x gradlew || true
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
-        working-directory: ./
+        run: |
+          ls -la
+          bash gradlew assembleDebug --stacktrace
 
       - name: Get version name
         id: version
@@ -51,8 +51,10 @@ jobs:
             - 29城市地区筛选
             - 每5分钟自动刷新
 
-            ### 安装
-            下载下方 `app-debug.apk` 安装即可（需开启"允许未知来源"）
+            ### 安装方法
+            1. 下载下方 `BossJobTracker-vXXXX.apk`
+            2. 手机开启「允许安装未知来源应用」
+            3. 安装并运行
           draft: false
           prerelease: false
 
@@ -66,9 +68,9 @@ jobs:
           asset_name: BossJobTracker-v${{ steps.version.outputs.version }}.apk
           asset_content_type: application/vnd.android.package-archive
 
-      - name: Upload APK artifact (备份)
+      - name: Upload artifact (备份)
         uses: actions/upload-artifact@v4
         with:
-          name: app-debug
+          name: app-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
