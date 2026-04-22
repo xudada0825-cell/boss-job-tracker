@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#1565C0</color>
+    <color name="primary_dark">#0D47A1</color>
+    <color name="accent">#2979FF</color>
+    <color name="background">#F5F7FA</color>
+    <color name="text_primary">#1A1A2E</color>
+    <color name="text_secondary">#666688</color>
+    <color name="divider">#EEEEEE</color>
+    <color name="status_bg">#E8F0FE</color>
+    <color name="login_active">#69FF89</color>
+    <color name="login_inactive">#FFCC80</color>
+</resources>
